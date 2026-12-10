@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Bill Zyada Check</title></head>
+<body>
+<h1>Bill Zyada Check</h1>
+<p>Upload a bill CSV with columns <b>item,mrp,charged,qty</b>. It flags anything charged above MRP.</p>
+<input type="file" id="file" accept=".csv">
+<button id="demo">Try the demo bill</button>
+<div id="out"></div>
+<script>
+// demo bill, same rows as demo_bill.csv
+const demo = "item,mrp,charged,qty\nAtta 1kg,45,50,2\nMilk 500ml,27,27,1\nMustard oil 1L,180,195,1\nSugar 1kg,45,42,1";
+// check CSV text line by line and show the result
+function check(text) {
+  const lines = text.trim().split(/\r?\n/).slice(1);
+  let total = 0, html = "<table border=1><tr><th>Item</th><th>MRP</th><th>Charged</th><th>Qty</th><th>Extra</th></tr>";
+  for (const line of lines) {
+    const [item, mrp, charged, qty] = line.split(",");
+    const extra = Math.max(0, Number(charged) - Number(mrp)) * (Number(qty) || 1);
+    total += extra;
+    html += `<tr><td>${item}</td><td>${mrp}</td><td>${charged}</td><td>${qty || 1}</td><td>${extra}</td></tr>`;
+  }
+  document.getElementById("out").innerHTML = html + `</table><p><b>Total extra: ₹${total}</b></p>`;
+}
+// read the uploaded file as text, then check it
+document.getElementById("file").onchange = e => e.target.files[0].text().then(check);
+// the demo button checks the demo bill
+document.getElementById("demo").onclick = () => check(demo);
+</script>
+</body>
+</html>
