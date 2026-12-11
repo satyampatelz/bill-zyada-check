@@ -16,3 +16,5 @@ Or open `index.html` in a browser, upload a bill CSV (`item,mrp,charged,qty`), o
 ## Demo result
 
 Atta ₹45 → ₹50 × 2 = ₹10 extra, mustard oil ₹180 → ₹195 = ₹15 extra, milk at MRP, sugar below MRP. Total extra: **₹25**. Bad rows are reported with a reason, never skipped quietly.
+
+The lines add up to **₹364**. Pass the total printed on the bill to check it: `python3 check_bill.py 374` → "bill total is Rs. 10.0 higher than the lines". A bad line adds nothing to the total.

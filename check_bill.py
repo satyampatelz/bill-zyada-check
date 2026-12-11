@@ -1,5 +1,6 @@
 # Bill Zyada Check - was anything charged above MRP?
 import csv
+import sys
 
 
 def check_rows(rows):
@@ -7,6 +8,7 @@ def check_rows(rows):
     results = []
     bad_rows = []
     total_extra = 0.0
+    bill_total = 0.0
     for number, row in enumerate(rows, start=2):
         try:
             # read the four values from this line
@@ -25,8 +27,28 @@ def check_rows(rows):
         # extra is only the part charged above MRP
         extra = max(0.0, charged - mrp) * qty
         total_extra += extra
+        bill_total += charged * qty
         results.append({"item": item, "mrp": mrp, "charged": charged, "qty": qty, "extra": extra})
-    return {"lines": results, "bad_rows": bad_rows, "total_extra": total_extra}
+    return {"lines": results, "bad_rows": bad_rows, "total_extra": total_extra, "bill_total": bill_total}
+
+
+def check_total(report, printed_total):
+    # compare the sum of the lines with the total printed on the bill
+    try:
+        printed = float(printed_total)
+    except (TypeError, ValueError):
+        # a missing or unreadable printed total cannot be compared
+        return {"printed_total": None, "lines_total": report["bill_total"], "difference": None,
+                "match": False, "note": "printed total is missing or not a number"}
+    difference = round(printed - report["bill_total"], 2)
+    if difference == 0:
+        note = "total matches the lines"
+    elif difference > 0:
+        note = "bill total is Rs. " + str(difference) + " higher than the lines"
+    else:
+        note = "bill total is Rs. " + str(-difference) + " lower than the lines"
+    return {"printed_total": printed, "lines_total": report["bill_total"], "difference": difference,
+            "match": difference == 0, "note": note}
 
 
 def check_csv(path):
@@ -41,4 +63,8 @@ if __name__ == "__main__":
     for line in report["lines"]:
         print(line["item"], "MRP", line["mrp"], "charged", line["charged"], "extra", line["extra"])
     print("Total extra:", report["total_extra"])
+    print("Lines total:", report["bill_total"])
     print("Bad rows:", len(report["bad_rows"]))
+    if len(sys.argv) > 1:
+        # an extra argument is the total printed on the bill
+        print(check_total(report, sys.argv[1])["note"])
