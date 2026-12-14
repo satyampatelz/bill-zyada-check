@@ -59,6 +59,21 @@ def test_printed_total_lower_than_lines():
     assert result["match"] is False and result["difference"] == -14
 
 
+def test_second_demo_bill_has_no_extra():
+    # second demo bill: every line is at or below MRP, so extra is 0
+    path = os.path.join(os.path.dirname(__file__), "..", "demo_bill_ok.csv")
+    report = check_csv(path)
+    assert report["total_extra"] == 0 and len(report["bad_rows"]) == 0
+
+
+def test_second_demo_bill_total_matches():
+    # second demo lines add up: 320 + 135 + 28x2 + 115 = 626
+    path = os.path.join(os.path.dirname(__file__), "..", "demo_bill_ok.csv")
+    report = check_csv(path)
+    assert report["bill_total"] == 626
+    assert check_total(report, 626)["match"] is True
+
+
 def test_bad_row_not_counted_in_lines_total():
     # a bad line has no price, so it adds nothing to the total
     rows = [{"item": "Milk", "mrp": 27, "charged": 27, "qty": 1},
@@ -76,5 +91,7 @@ if __name__ == "__main__":
     test_printed_total_matching_lines()
     test_printed_total_higher_than_lines()
     test_printed_total_lower_than_lines()
+    test_second_demo_bill_has_no_extra()
+    test_second_demo_bill_total_matches()
     test_bad_row_not_counted_in_lines_total()
-    print("9/9 tests pass")
+    print("11/11 tests pass")
