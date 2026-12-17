@@ -1,6 +1,7 @@
 # simple tests for Bill Zyada Check
 import os
 import sys
+import tempfile
 
 # make the main file importable from the tests folder
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
@@ -81,6 +82,23 @@ def test_bad_row_not_counted_in_lines_total():
     assert check_rows(rows)["bill_total"] == 27
 
 
+def test_header_only_csv_has_no_extra():
+    # a CSV with only the header has no lines, so extra is 0 and nothing crashes
+    with tempfile.NamedTemporaryFile("w", suffix=".csv", delete=False) as file:
+        # write only the header row, no bill lines
+        file.write("item,mrp,charged,qty\n")
+        path = file.name
+    try:
+        # check the empty bill like a normal one
+        report = check_csv(path)
+        assert report["total_extra"] == 0
+        assert report["bill_total"] == 0
+        assert report["lines"] == [] and report["bad_rows"] == []
+    finally:
+        # remove the temporary file after the test
+        os.remove(path)
+
+
 if __name__ == "__main__":
     # run every test one by one
     test_demo_bill_total_extra()
@@ -94,4 +112,5 @@ if __name__ == "__main__":
     test_second_demo_bill_has_no_extra()
     test_second_demo_bill_total_matches()
     test_bad_row_not_counted_in_lines_total()
-    print("11/11 tests pass")
+    test_header_only_csv_has_no_extra()
+    print("12/12 tests pass")
