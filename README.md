@@ -8,7 +8,7 @@ This is a small prototype built on demo data only. It does not read bill photos 
 
 ```bash
 python3 check_bill.py        # checks demo_bill.csv, total extra ₹25
-python3 tests/test_check_bill.py
+python3 tests/test_check_bill.py   # runs the tests
 ```
 
 Or open `index.html` in a browser, upload a bill CSV (`item,mrp,charged,qty`), or click "Try the demo bill".
@@ -20,3 +20,10 @@ Atta ₹45 → ₹50 × 2 = ₹10 extra, mustard oil ₹180 → ₹195 = ₹15 e
 The lines add up to **₹364**. Pass the total printed on the bill to check it: `python3 check_bill.py 374` → "bill total is Rs. 10.0 higher than the lines". A bad line adds nothing to the total.
 
 A second demo bill, `demo_bill_ok.csv`, has every line at or below MRP (rice and salt at MRP, dal and tea below it): total extra **₹0**, lines add up to **₹626**, and the printed total matches. Upload it on `index.html` to see the all-correct case.
+
+## Files
+
+- `check_bill.py` — the checker: extra above MRP per line, bad rows with reasons, lines total vs printed total.
+- `demo_bill.csv` — demo bill with ₹25 extra; `demo_bill_ok.csv` — demo bill with ₹0 extra.
+- `index.html` — single page to upload a bill CSV in the browser.
+- `tests/test_check_bill.py` — the tests.
