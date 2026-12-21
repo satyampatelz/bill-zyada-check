@@ -99,6 +99,15 @@ def test_header_only_csv_has_no_extra():
         os.remove(path)
 
 
+def test_blank_qty_counts_as_one():
+    # a blank qty means one piece, so extra is counted once
+    rows = [{"item": "Biscuit", "mrp": 10, "charged": 15, "qty": ""},
+            {"item": "Soap", "mrp": 30, "charged": 35, "qty": " "}]
+    report = check_rows(rows)
+    assert report["total_extra"] == 10 and report["bill_total"] == 50
+    assert len(report["bad_rows"]) == 0
+
+
 if __name__ == "__main__":
     # run every test one by one
     test_demo_bill_total_extra()
@@ -113,4 +122,5 @@ if __name__ == "__main__":
     test_second_demo_bill_total_matches()
     test_bad_row_not_counted_in_lines_total()
     test_header_only_csv_has_no_extra()
-    print("12/12 tests pass")
+    test_blank_qty_counts_as_one()
+    print("13/13 tests pass")

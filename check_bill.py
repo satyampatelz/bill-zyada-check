@@ -15,7 +15,8 @@ def check_rows(rows):
             item = str(row["item"]).strip()
             mrp = float(row["mrp"])
             charged = float(row["charged"])
-            qty = float(row.get("qty") or 1)
+            # a blank qty means one piece
+            qty = float(str(row.get("qty") or "").strip() or 1)
         except (KeyError, TypeError, ValueError):
             # keep the bad line visible instead of skipping it quietly
             bad_rows.append({"row": number, "text": str(row), "reason": "item/mrp/charged/qty missing or not a number"})
