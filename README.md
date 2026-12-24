@@ -21,6 +21,8 @@ The lines add up to **₹364**. Pass the total printed on the bill to check it: 
 
 A second demo bill, `demo_bill_ok.csv`, has every line at or below MRP (rice and salt at MRP, dal and tea below it): total extra **₹0**, lines add up to **₹626**, and the printed total matches. Upload it on `index.html` to see the all-correct case.
 
+A CSV with only the header row (`item,mrp,charged,qty`) and no bill lines gives total extra **₹0** and lines total **₹0** — no crash.
+
 ## Files
 
 - `check_bill.py` — the checker: extra above MRP per line, bad rows with reasons, lines total vs printed total.
