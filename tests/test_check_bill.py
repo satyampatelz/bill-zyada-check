@@ -82,6 +82,16 @@ def test_bad_row_not_counted_in_lines_total():
     assert check_rows(rows)["bill_total"] == 27
 
 
+def test_bad_row_not_counted_in_extra():
+    # a bad line adds no extra, even if its charged price looks very high
+    rows = [{"item": "Biscuit", "mrp": 10, "charged": 15, "qty": 1},
+            {"item": "Soap", "mrp": "?", "charged": 999, "qty": 1}]
+    report = check_rows(rows)
+    # only the good biscuit line counts: extra 5, lines total 15
+    assert report["total_extra"] == 5 and report["bill_total"] == 15
+    assert len(report["bad_rows"]) == 1
+
+
 def test_header_only_csv_has_no_extra():
     # a CSV with only the header has no lines, so extra is 0 and nothing crashes
     with tempfile.NamedTemporaryFile("w", suffix=".csv", delete=False) as file:
@@ -121,6 +131,7 @@ if __name__ == "__main__":
     test_second_demo_bill_has_no_extra()
     test_second_demo_bill_total_matches()
     test_bad_row_not_counted_in_lines_total()
+    test_bad_row_not_counted_in_extra()
     test_header_only_csv_has_no_extra()
     test_blank_qty_counts_as_one()
-    print("13/13 tests pass")
+    print("14/14 tests pass")
