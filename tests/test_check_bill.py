@@ -118,6 +118,12 @@ def test_blank_qty_counts_as_one():
     assert len(report["bad_rows"]) == 0
 
 
+def test_decimal_price_extra():
+    # paise wali price: 10.50 - 10 = 0.50 extra, 2 piece = 1 rupee
+    rows = [{"item": "Biscuit", "mrp": 10, "charged": 10.50, "qty": 2}]
+    assert check_rows(rows)["total_extra"] == 1.0
+
+
 if __name__ == "__main__":
     # run every test one by one
     test_demo_bill_total_extra()
@@ -134,4 +140,5 @@ if __name__ == "__main__":
     test_bad_row_not_counted_in_extra()
     test_header_only_csv_has_no_extra()
     test_blank_qty_counts_as_one()
-    print("14/14 tests pass")
+    test_decimal_price_extra()
+    print("15/15 tests pass")
