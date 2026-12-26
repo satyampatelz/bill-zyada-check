@@ -130,6 +130,12 @@ def test_negative_price_is_bad_row():
     assert len(report["bad_rows"]) == 1 and report["total_extra"] == 0
 
 
+def test_blank_item_is_bad_row():
+    # a line with no item name is shown as bad, not counted
+    report = check_rows([{"item": "  ", "mrp": 10, "charged": 99, "qty": 1}])
+    assert len(report["bad_rows"]) == 1 and report["bill_total"] == 0
+
+
 if __name__ == "__main__":
     # run every test one by one
     test_demo_bill_total_extra()
@@ -148,4 +154,5 @@ if __name__ == "__main__":
     test_blank_qty_counts_as_one()
     test_decimal_price_extra()
     test_negative_price_is_bad_row()
-    print("16/16 tests pass")
+    test_blank_item_is_bad_row()
+    print("17/17 tests pass")
