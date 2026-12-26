@@ -124,6 +124,12 @@ def test_decimal_price_extra():
     assert check_rows(rows)["total_extra"] == 1.0
 
 
+def test_negative_price_is_bad_row():
+    # negative charged price cannot be checked honestly
+    report = check_rows([{"item": "Soap", "mrp": 30, "charged": -5, "qty": 1}])
+    assert len(report["bad_rows"]) == 1 and report["total_extra"] == 0
+
+
 if __name__ == "__main__":
     # run every test one by one
     test_demo_bill_total_extra()
@@ -141,4 +147,5 @@ if __name__ == "__main__":
     test_header_only_csv_has_no_extra()
     test_blank_qty_counts_as_one()
     test_decimal_price_extra()
-    print("15/15 tests pass")
+    test_negative_price_is_bad_row()
+    print("16/16 tests pass")
