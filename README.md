@@ -8,7 +8,7 @@ This is a small prototype built on demo data only. It does not read bill photos 
 
 ```bash
 python3 check_bill.py        # checks demo_bill.csv, total extra ₹25
-python3 tests/test_check_bill.py   # runs the tests
+python3 tests/test_check_bill.py   # runs the tests (17 tests)
 ```
 
 Or open `index.html` in a browser, upload a bill CSV (`item,mrp,charged,qty`), or click "Try the demo bill".
