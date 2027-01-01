@@ -23,6 +23,8 @@ A second demo bill, `demo_bill_ok.csv`, has every line at or below MRP (rice and
 
 A bad line (missing number, negative price, or blank item) is listed with its reason and adds nothing to the extra or the lines total.
 
+A blank `qty` counts as one piece, so that line's extra is counted once.
+
 A CSV with only the header row (`item,mrp,charged,qty`) and no bill lines gives total extra **₹0** and lines total **₹0** — no crash.
 
 ## Files
